@@ -1602,7 +1602,9 @@ namespace ShareX.ScreenCaptureLib
             {
                 if (ShapeManager.IsCurrentShapeValid)
                 {
-                    rect = CaptureHelpers.ClientToScreen(ShapeManager.CurrentRectangle.Round());
+                    // Client coordinates start at ScreenBounds, which is only the virtual screen origin
+                    // when active monitor mode is off.
+                    rect = ShapeManager.CurrentRectangle.Round().LocationOffset(ScreenBounds.Location);
                 }
             }
             else if (Result == RegionResult.Fullscreen)
