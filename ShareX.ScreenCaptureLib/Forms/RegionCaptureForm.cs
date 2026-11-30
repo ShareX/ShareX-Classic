@@ -1602,8 +1602,6 @@ namespace ShareX.ScreenCaptureLib
             {
                 if (ShapeManager.IsCurrentShapeValid)
                 {
-                    // Client coordinates start at ScreenBounds, which is only the virtual screen origin
-                    // when active monitor mode is off.
                     rect = ShapeManager.CurrentRectangle.Round().LocationOffset(ScreenBounds.Location);
                 }
             }
